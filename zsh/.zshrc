@@ -38,6 +38,7 @@ command -v bat >/dev/null && alias cat="bat --paging=never"
 
 # English messages from CLI tools (git, brew, ...); dates/numbers keep the system locale
 export LC_MESSAGES=en_US.UTF-8
+export LC_CTYPE=en_US.UTF-8
 
 export SOPS_AGE_KEY_FILE=$HOME/.sops/key.txt
 
@@ -103,3 +104,5 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 [[ -r $ZSH_PLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
   source $ZSH_PLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 export PATH="$HOME/.local/bin:$PATH"
+
+export PATH="$HOME/.pixi/bin:$PATH"
