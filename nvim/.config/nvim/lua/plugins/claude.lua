@@ -11,7 +11,9 @@ return {
     config = true,
 
     opts = {
-      terminal_cmd = "claude",  -- resolved from PATH
+      -- Hide tmux from Claude: inside nvim's :terminal it would wrap its clipboard
+      -- escape (OSC 52) in a tmux passthrough, which nvim prints as "52;c;<base64>".
+      terminal_cmd = "env -u TMUX -u TMUX_PANE claude",
       auto_start   = true,
       log_level    = "info",
 
